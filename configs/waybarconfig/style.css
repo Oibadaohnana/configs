@@ -234,6 +234,11 @@ label:focus {
     background-color: #ff0000;
 }
 
+/* Ethernet glyph needs the icon font, not the wifi meter's mono face. */
+#network.ethernet {
+    font-family: "Symbols Nerd Font", sans-serif;
+}
+
 /* Output selector, bare like #pulseaudio so the two read as one volume
    unit: this tile picks the device, that one shows the level.
    The script still emits .bluetooth / .hdmi / .analog classes, deliberately

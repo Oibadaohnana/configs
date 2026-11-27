@@ -119,6 +119,7 @@
         //"mpd",
         "group/tools",
         "memory",
+        "network#ethernet",
         "network",
         "battery",
         "battery#bat2",
@@ -309,6 +310,17 @@
         "tooltip-format-wifi": "{essid}  {signalStrength}%\n{ipaddr}",
         "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
         "tooltip-format-disconnected": "Disconnected",
+        "on-click": "kitty -e nmtui"
+    },
+    // Wired link: icon only while an en* interface has an IP, else hidden.
+    "network#ethernet": {
+        "interface": "en*",
+        "interval": 5,
+        "format-ethernet": "󰈀",
+        "format-linked": "",
+        "format-disconnected": "",
+        "format-wifi": "",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
         "on-click": "kitty -e nmtui"
     },
 

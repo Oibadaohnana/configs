@@ -193,7 +193,7 @@ local perfmode_file =
 
 local perfmodes = {
     performance     = { blur = false, opacity = 1.0, animations = false, tearing = true  },
-    balanced        = { blur = true,  opacity = 0.9, animations = true,  tearing = true  },
+    balanced        = { blur = false, opacity = 1.0, animations = false, tearing = true  },
     ["power-saver"] = { blur = false, opacity = 1.0, animations = false, tearing = false },
 }
 
