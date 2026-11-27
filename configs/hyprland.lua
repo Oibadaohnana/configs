@@ -192,8 +192,8 @@ local perfmode_file =
     .. "/hypr/perfmode"
 
 local perfmodes = {
-    performance     = { blur = false, opacity = 1.0, animations = false, tearing = true  },
-    balanced        = { blur = false, opacity = 1.0, animations = false, tearing = true  },
+    performance     = { blur = false, opacity = 1.0, animations = false, tearing = false },
+    balanced        = { blur = false, opacity = 1.0, animations = false, tearing = false },
     ["power-saver"] = { blur = false, opacity = 1.0, animations = false, tearing = false },
 }
 
@@ -287,15 +287,6 @@ hl.config({
 ----------------------------------------
 -- Window rules
 ----------------------------------------
--- Tearing for every window, not just games. Still only bites while a window is
--- fullscreen and alone on its output: tiled windows never tear.
-hl.window_rule({
-    name  = "tearing-all",
-    match = { class = ".*" },
-
-    immediate = true,
-})
-
 -- Steam games often resize themselves to screen size instead of properly
 -- requesting fullscreen, so Hyprland treats them as a normal maximized window
 -- and respects waybar's reserved space, leaving the bar visible. Force real
@@ -345,7 +336,7 @@ hl.on("hyprland.start", function()
     -- Registers the BlueZ pairing/authorization agent. Without it, devices
     -- reconnecting at login are rejected outright ("Authentication attempt
     -- without agent") with no way to approve them.
-    hl.exec_cmd("blueman-applet")
+    hl.exec_cmd("dconf write /org/blueman/general/plugin-list \"['!StatusNotifierItem']\"; blueman-applet")
 end)
 
 ----------------------------------------
