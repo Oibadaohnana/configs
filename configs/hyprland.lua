@@ -324,7 +324,7 @@ hl.on("hyprland.start", function()
     -- Night mode: fades the screen to a warm/red 3000 K over the hour after
     -- sunset and back to neutral 6500 K around sunrise, with sun times
     -- computed from the coordinates (Giessen); no clock schedule to maintain.
-    hl.exec_cmd("wlsunset -l 50.59 -L 8.69 -t 3000 -T 6500")
+    hl.exec_cmd("wlsunset -l 50.59 -L 8.69 -t 3600 -T 6500")
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("wl-paste --watch cliphist store")
     hl.exec_cmd("hypridle")

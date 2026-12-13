@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794749918,
-        "narHash": "sha256-Ubipup/7GTTPzNUQf3S/8bAptAWYWCRxRDsVXz2Upgs=",
+        "lastModified": 1794755777,
+        "narHash": "sha256-75y7VqfQdpjtuf4eroWcGIlsRlTZ19JRFHPBfelcTII=",
         "ref": "main",
-        "rev": "e90ec94acdd41d3147905d1c5331753a799114f8",
-        "revCount": 5,
+        "rev": "a632665a66847cec28f535d3c9e0558da19a339d",
+        "revCount": 6,
         "type": "git",
         "url": "ssh://git@github.com/Oibadaohnana/anatomy"
       },
@@ -82,6 +82,27 @@
         "ref": "main",
         "type": "git",
         "url": "ssh://git@github.com/Oibadaohnana/bobby_dangling"
+      }
+    },
+    "bookclub": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797192388,
+        "narHash": "sha256-ycldmcT4Via+60JpJPLgYgx6taZ3W0zaaXnAbv8a070=",
+        "ref": "main",
+        "rev": "f7ba157e7e5fd1f051f59d1911cb3db8a9d4534c",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@github.com/Oibadaohnana/bookclub"
+      },
+      "original": {
+        "ref": "main",
+        "type": "git",
+        "url": "ssh://git@github.com/Oibadaohnana/bookclub"
       }
     },
     "calendar": {
@@ -224,6 +245,7 @@
         "bank-bobbery": "bank-bobbery",
         "bims": "bims",
         "bobby-dangling": "bobby-dangling",
+        "bookclub": "bookclub",
         "calendar": "calendar",
         "flake-utils": "flake-utils",
         "grimgobber": "grimgobber",

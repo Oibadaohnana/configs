@@ -50,6 +50,7 @@ alias calendarupdate="nix flake update calendar --flake /home/benji/nixcfg/nixos
 # built from it. Same two steps: this moves the pin, bsyss deploys it. The 3D
 # models go up separately with rsync, see nixos/server/anatomie.nix.
 alias anatomieupdate="nix flake update anatomy --flake /home/benji/nixcfg/nixos"
+alias bookclubupdate="nix flake update bookclub --flake /home/benji/nixcfg/nixos"
 # ncsync: two-way sync of ~/OneDrive, lists every file that moved, then free
 # space on the server. ncsync -v streams the full log, ncsync -q only the space.
 alias ncsync='~/nixcfg/scripts/ncsync.sh'

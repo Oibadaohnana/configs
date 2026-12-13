@@ -75,6 +75,10 @@
       url = "git+ssh://git@github.com/Oibadaohnana/anatomy?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    bookclub = {
+      url = "git+ssh://git@github.com/Oibadaohnana/bookclub?ref=main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Encrypted secrets, decrypted on the server at activation. Public repo or
     # not, an API token with write access to the DNS zone does not belong in
     # git as plaintext -- and /nix/store is world-readable on every machine
@@ -124,7 +128,7 @@
 
       # Only the modules that package something need inputs, so hand them
       # just those rather than the whole inputs set.
-      specialArgs = { inherit (inputs) bobby-dangling worms-whup todo makinglist bank-bobbery split bims grimgobber gtp calendar anatomy; };
+      specialArgs = { inherit (inputs) bobby-dangling worms-whup todo makinglist bank-bobbery split bims grimgobber gtp calendar anatomy bookclub; };
 
       modules = [
         inputs.sops-nix.nixosModules.sops

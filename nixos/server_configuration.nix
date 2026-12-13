@@ -25,6 +25,7 @@
     ./server/share.nix
     ./server/nextcloud.nix
     ./server/anatomie.nix
+    ./server/bookclub.nix
   ];
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
