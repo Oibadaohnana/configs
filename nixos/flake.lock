@@ -23,23 +23,24 @@
     },
     "bank-bobbery": {
       "inputs": {
+        "crane": "crane",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1789158918,
-        "narHash": "sha256-fjidPX3Rpl8gHUsa0ToTqP+9d8vaGu7EiQMMSK1WL7c=",
+        "lastModified": 1797767070,
+        "narHash": "sha256-9hTWYW1koqVlDDS0ohqrD+QEPhYWkpI4TLXaHosSsfY=",
         "ref": "main",
-        "rev": "e62831673c71a95f53368595d926371d7e0bec27",
-        "revCount": 6,
+        "rev": "8328191a24df7382c8cbd8b9dbf96730b9e382c2",
+        "revCount": 7,
         "type": "git",
-        "url": "ssh://git@github.com/Oibadaohnana/bankbobbery"
+        "url": "ssh://git@github.com/Oibadaohnana/bankbobby"
       },
       "original": {
         "ref": "main",
         "type": "git",
-        "url": "ssh://git@github.com/Oibadaohnana/bankbobbery"
+        "url": "ssh://git@github.com/Oibadaohnana/bankbobby"
       }
     },
     "bims": {
@@ -91,11 +92,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797192388,
-        "narHash": "sha256-ycldmcT4Via+60JpJPLgYgx6taZ3W0zaaXnAbv8a070=",
+        "lastModified": 1797196001,
+        "narHash": "sha256-lY4Gvks5ZJdRdmoJXluWpj5VuM7UHd4p90c2W9PyNxE=",
         "ref": "main",
-        "rev": "f7ba157e7e5fd1f051f59d1911cb3db8a9d4534c",
-        "revCount": 1,
+        "rev": "6161cd42b29dfc9bdc1a118d88241f84a9d9494d",
+        "revCount": 4,
         "type": "git",
         "url": "ssh://git@github.com/Oibadaohnana/bookclub"
       },
@@ -141,6 +142,21 @@
         "type": "github"
       }
     },
+    "crane_2": {
+      "locked": {
+        "lastModified": 1792350552,
+        "narHash": "sha256-292lvpvxTGKryKxh3/3tcIVi85CwYGdl4oOi113Sob8=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "e675a36b7377bebe41d548388a2501cbb16d380d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -161,7 +177,7 @@
     },
     "grimgobber": {
       "inputs": {
-        "crane": "crane",
+        "crane": "crane_2",
         "nixpkgs": [
           "nixpkgs"
         ]

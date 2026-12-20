@@ -27,9 +27,9 @@
     }
     {
       name = "Bank Bobbery";
-      status = "live";
-      host = "bank.${domain}";
-      blurb = "Rob the bank, outrun the guards. Comes with a level editor in the browser.";
+      status = "desktop";
+      host = null;
+      blurb = "A heist on foot in a bank nobody has built before -- for the desktop. Join VAULT, or open a lobby and read the code out; this server runs the bank and its guards.";
     }
     {
       name = "Worms Whup";

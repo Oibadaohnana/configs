@@ -1,43 +1,55 @@
-# Bank Bobbery. Shaped like bobby-dangling rather than worms-whup: one Node
-# process serves the built client, the level editor and the game WebSocket on a
-# single port, so nginx proxies one upstream with no static/ws split.
+# Bank Bobbery, the Rust one (~/projects/bankbobbery2, the bankbobby repo).
+# Shaped like bims: the game is a desktop binary, and what runs here is its
+# headless server (`packages.bankbobbery-server`: no GPU, window or audio
+# libraries in its closure), which runs the banks and their guards and is the
+# only copy of the game that counts. TLS ends at nginx; everything here
+# listens on loopback like the other games.
+#
+# Shaped like grimgobber inside: one process is the front door (`--serve`,
+# door.rs in the game) at `wss://bank.buggly.de` (`net::DOOR`). It answers
+# "where is lobby VAULT" and "open me a new one", and runs each lobby as a
+# child game server on a port of its own, which the client then dials at
+# `wss://bank.buggly.de/lobby/<port>`. VAULT always runs; a lobby a player
+# opens gets a random code and closes itself after ten minutes empty. In a
+# lobby, once the last player leaves, the next to come finds a new bank.
+# Players need the server's protocol (`net::PROTOCOL`); the door turns an
+# older game away with "update it".
 #
 # Moving the pin to newer work is `bankupdate`, then `bsyssl` -- the same two
 # steps as the other games.
 {
+  lib,
   pkgs,
   bank-bobbery,
   ...
 }: let
-  bb = bank-bobbery.packages.${pkgs.stdenv.hostPlatform.system}.default;
-  # 8787 bobby-dangling, 8788 worms-whup, 8789 todo, 8790 makinglist.
+  bb = bank-bobbery.packages.${pkgs.stdenv.hostPlatform.system}.bankbobbery-server;
+  # 8787 bobby-dangling, 8788 worms-whup, 8789 todo, 8790 makinglist; the
+  # door. Its lobbies take the first free run past the others (8806 is
+  # bookclub's): `door::LOBBIES` in the game, VAULT on the first.
   port = "8791";
+  lobbies = lib.range 8807 8814;
 in {
   systemd.services.bank-bobbery = {
-    description = "Bank Bobbery game server";
+    description = "Bank Bobbery door and lobbies";
     wantedBy = ["multi-user.target"];
     wants = ["network-online.target"];
     after = ["network-online.target"];
 
     environment = {
-      # Loopback only -- nginx is the public face. Upstream would otherwise
-      # bind every interface, which would expose the port past the vhost.
+      # Loopback only -- nginx is the public face. The game defaults to it
+      # too, and the lobbies inherit it; said here so the vhost and the
+      # service read as a pair.
       HOST = "127.0.0.1";
       PORT = port;
-
-      # The package's own maps/ lives in the store and is read-only. Without
-      # this the server falls back to $XDG_DATA_HOME, which under DynamicUser
-      # + ProtectHome is not somewhere anything survives a restart. Built-in
-      # maps are copied in on first start; maps saved from the in-browser
-      # editor land here and persist.
-      BB_MAPS_DIR = "/var/lib/bank-bobbery/maps";
     };
 
     serviceConfig = {
-      ExecStart = "${bb}/bin/bankbobbery";
+      ExecStart = "${bb}/bin/bankbobbery --serve";
       Restart = "on-failure";
+      # Nothing is written down: lobbies live in memory and die with the
+      # process. No state directory, and no account to create or clean up.
       DynamicUser = true;
-      StateDirectory = "bank-bobbery";
 
       # Parses untrusted input from the open internet -- lock it down.
       NoNewPrivileges = true;
@@ -45,19 +57,14 @@ in {
       ProtectHome = true;
       PrivateTmp = true;
       PrivateDevices = true;
-      # Only the two internet families. Verified by running the server under
-      # exactly this filter: unlike bobby-dangling there is no tsx child and no
-      # IPC pipe, so no AF_UNIX. AF_NETLINK is not here either -- the startup
-      # banner used to call os.networkInterfaces(), which opens a netlink
-      # socket and threw EAFNOSUPPORT under this line; the server now treats
-      # that listing as optional and carries on.
+      # The lobbies are child processes (execve is in @system-service), but
+      # they share no pipe or socket with the door, so no AF_UNIX.
       RestrictAddressFamilies = ["AF_INET" "AF_INET6"];
       SystemCallFilter = ["@system-service"];
-      # A room is a 96x72 map, ~27 NPCs and a handful of players; snapshots are
-      # a few KB each and nothing accumulates between rounds. 512M is far more
-      # than it should ever touch, and small enough that a leak kills the game
+      # The whole cgroup, children included: a lobby sits near 30M, so eight
+      # of them and the door stay well under this, and a leak kills the game
       # rather than the box.
-      MemoryMax = "512M";
+      MemoryMax = "1G";
     };
   };
 
@@ -65,20 +72,24 @@ in {
   # so this vhost is the whole of what the game needs, and the wildcard
   # cert in ../web.nix already covers it -- no DNS edit, no cert order.
   #
-  # proxyWebsockets is not optional -- the whole game runs over the socket, and
-  # without it the page loads and then sits on "Reconnecting...".
-  services.nginx.virtualHosts."bank.buggly.de" = {
-    useACMEHost = "buggly.de";
-    forceSSL = true;
-    locations."/" = {
-      proxyPass = "http://127.0.0.1:${port}";
+  # `/` is the door; `/lobby/<port>` a lobby, only on the lobbies' ports, so
+  # the path cannot reach anything else on this box. proxyWebsockets is not
+  # optional -- the whole game runs over the socket -- and the proxy
+  # timeouts are lifted well past nginx's sixty, as for the other games.
+  services.nginx.virtualHosts."bank.buggly.de" = let
+    socket = to: {
+      proxyPass = to;
       proxyWebsockets = true;
-      # The map arrives as one ~26 KB frame and snapshots stream at 20 Hz;
-      # the default 60s proxy_read_timeout would cut an idle lobby loose.
       extraConfig = ''
         proxy_read_timeout 3600s;
         proxy_send_timeout 3600s;
       '';
     };
+  in {
+    useACMEHost = "buggly.de";
+    forceSSL = true;
+    locations."/" = socket "http://127.0.0.1:${port}";
+    locations."~ ^/lobby/(${lib.concatMapStringsSep "|" toString lobbies})$" =
+      socket "http://127.0.0.1:$1";
   };
 }

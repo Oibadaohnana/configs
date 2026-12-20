@@ -29,10 +29,12 @@
       url = "git+ssh://git@github.com/Oibadaohnana/makinglist?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Bank Bobbery. Same account once more, so the same key reaches it, and the
-    # same two steps: `bankupdate`, then `bsyssl`.
+    # Bank Bobbery, the Rust one at bank.buggly.de (the bankbobby repo; the
+    # Node one in bankbobbery is no longer served). Same account once more, so
+    # the same key reaches it; only the headless server is built from it
+    # (`packages.bankbobbery-server`). Two steps: `bankupdate`, then `bsyssl`.
     bank-bobbery = {
-      url = "git+ssh://git@github.com/Oibadaohnana/bankbobbery?ref=main";
+      url = "git+ssh://git@github.com/Oibadaohnana/bankbobby?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Bims. Same account, so the same key reaches it; only the relay is built
