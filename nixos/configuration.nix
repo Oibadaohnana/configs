@@ -321,6 +321,8 @@
   services.printing = {
   enable = true;
   drivers = [ pkgs.hplip ];
+  # off: implicitclass auto-queues stalled jobs; CUPS temp queues + manual lpadmin instead
+  browsed.enable = false;
 };
 
 services.avahi = {
@@ -335,6 +337,9 @@ services.avahi = {
   # ~3ms latency and 4x jitter (measured 1.9ms/1.3 awake vs 5.2ms/5.2 asleep).
   # NM's own default enables it, so this must be set explicitly.
   networking.networkmanager.wifi.powersave = false;
+
+  # THM eduroam CA (DFN 2022, from CAT profile "2026 DFN CA"); in /etc since wpa_supplicant has ProtectHome
+  environment.etc."eduroam/thm-ca.pem".source = ../configs/eduroam/thm-ca.pem;
 
   # User setup
   users.users.benji = {
