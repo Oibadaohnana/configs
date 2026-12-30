@@ -274,6 +274,7 @@ hl.config({
     -- 2 = auto, which scans out when it can and falls back when it can't.
     render = {
         direct_scanout = 2,
+        cm_auto_hdr = 0,
     },
 
     -- XWayland (Steam, Proton games, etc.) doesn't support fractional scaling.

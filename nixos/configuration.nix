@@ -148,7 +148,14 @@
     # hotkey even while Discord is unfocused.
     (discord.override { commandLineArgs = "--ozone-platform=x11"; })
     thunderbird
-    signal-desktop
+    (symlinkJoin {
+      name = "signal-desktop";
+      paths = [ signal-desktop ];
+      nativeBuildInputs = [ makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/signal-desktop --add-flags "--password-store=kwallet6"
+      '';
+    })
     kitty
     btop
     obs-studio
