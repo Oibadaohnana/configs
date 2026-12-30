@@ -58,12 +58,6 @@
       # "acme", and the nginx module only auto-sets the group for enableACME
       # vhosts, never for useACMEHost ones.
       group = "nginx";
-
-      # Cloudflare serves a fresh TXT record almost immediately, so the default
-      # self-check -- lego querying the zone's own nameservers until the record
-      # shows up -- costs seconds. Left on deliberately: a failure here is a
-      # real problem, not impatience.
-      dnsPropagationCheck = true;
     };
   };
 

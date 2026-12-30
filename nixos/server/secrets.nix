@@ -40,6 +40,11 @@
     owner = "nginx";
   };
 
+  sops.secrets."benji-password-hash" = {
+    sopsFile = ./secrets/user.yaml;
+    neededForUsers = true;
+  };
+
   # lego wants an EnvironmentFile, not a bare value, so the decrypted token is
   # interpolated into one. `sops.placeholder` is substituted at activation, and
   # /run is tmpfs -- the plaintext only ever exists in RAM.

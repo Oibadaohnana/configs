@@ -116,7 +116,7 @@
     extraGroups = ["wheel"];
     # Must exist before first boot -- without it useradd locks the account and
     # sshd refuses the login. Also what sudo prompts for. mkpasswd -m sha-512.
-    hashedPassword = "$6$9xpPGismIJ/t4QFb$troHqmzQlmy2roQ.wdL/6QDpxy9EIkcfEzYdiqirre7Bc2OB81Eb1fD5jNMnPQjX1vBLCjrjMDQhrdtrV84fI1";
+    hashedPasswordFile = config.sops.secrets."benji-password-hash".path;
     # Both comments read bennywuest@gmail.com because both keys were generated
     # with the same git identity -- the trailing characters are the only way to
     # tell them apart, so they are named here instead.

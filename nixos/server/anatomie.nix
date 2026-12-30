@@ -106,9 +106,7 @@
     # `if`: a nested add_header drops the outer ones, and the config check
     # (gixy) refuses to build it. nginx skips a header whose value is empty.
     locations."= /login".extraConfig = ''
-      set $anatomie_cookie "";
       if ($arg_pw = "${password}") {
-        set $anatomie_cookie "${cookie}=${password}; Domain=${domain}; Path=/; Max-Age=34560000; Secure; HttpOnly; SameSite=Lax";
         return 302 /;
       }
       default_type text/html;
@@ -160,6 +158,13 @@ in {
   #
   # The server reads them per request, so no restart. Browsers revalidate every
   # file (the app sends Cache-Control: no-cache), so a reload shows them.
+
+  services.nginx.commonHttpConfig = ''
+    map $arg_pw $anatomie_cookie {
+      default "";
+      "${password}" "${cookie}=${password}; Domain=${domain}; Path=/; Max-Age=34560000; Secure; HttpOnly; SameSite=Lax";
+    }
+  '';
 
   services.nginx.virtualHosts.${domain} = door "http://127.0.0.1:${port}";
 
