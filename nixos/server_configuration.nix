@@ -17,6 +17,7 @@
     ./server/games/bank-bobbery.nix
     ./server/games/bims.nix
     ./server/games/grimgobber.nix
+    ./server/games/hordato.nix
     ./server/todo.nix
     ./server/makinglist.nix
     ./server/split.nix

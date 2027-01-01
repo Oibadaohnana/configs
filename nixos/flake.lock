@@ -218,6 +218,27 @@
         "url": "ssh://git@github.com/Oibadaohnana/games_to_play"
       }
     },
+    "hordato": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798808544,
+        "narHash": "sha256-tAbQUbqXbdSk98cXsy9N7Lis7ZBLliwe5sNkZJZrdt4=",
+        "ref": "main",
+        "rev": "e95c522d7a0c12c31d4edaabbd694a5dcb89b208",
+        "revCount": 43,
+        "type": "git",
+        "url": "ssh://git@github.com/Oibadaohnana/hordato"
+      },
+      "original": {
+        "ref": "main",
+        "type": "git",
+        "url": "ssh://git@github.com/Oibadaohnana/hordato"
+      }
+    },
     "makinglist": {
       "inputs": {
         "nixpkgs": [
@@ -266,6 +287,7 @@
         "flake-utils": "flake-utils",
         "grimgobber": "grimgobber",
         "gtp": "gtp",
+        "hordato": "hordato",
         "makinglist": "makinglist",
         "nixpkgs": "nixpkgs",
         "sops-nix": "sops-nix",
